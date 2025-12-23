@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RedBloodMC | Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,sans-serif;
+  color:#e5e7eb;
+  background:radial-gradient(circle at top,#0f172a,#020617)
+}
+
+.background{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(220,38,38,.25),transparent 40%),
+    radial-gradient(circle at 80% 80%,rgba(124,58,237,.25),transparent 40%);
+  z-index:-1
+}
+
+header{
+  text-align:center;
+  padding:60px 20px
+}
+
+header h1{
+  font-family:"Press Start 2P",cursive;
+  font-size:28px;
+  color:#f87171;
+  text-shadow:0 0 15px rgba(248,113,113,.6)
+}
+
+.ip{opacity:.8}
+.status{margin-top:10px;font-size:14px}
+
+button{
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  transition:.25s
+}
+
+.ip-btn{
+  background:linear-gradient(135deg,#dc2626,#991b1b);
+  padding:12px 22px;
+  border-radius:999px;
+  color:white
+}
+
+.ip-btn:hover{transform:scale(1.05)}
+
+.login-box{margin-top:25px}
+
+.login-box input{
+  padding:10px 12px;
+  border-radius:8px;
+  border:none;
+  margin-right:6px
+}
+
+.login-box button{
+  padding:10px 16px;
+  border-radius:8px;
+  background:#22c55e;
+  color:#052e16
+}
+
+.container{
+  max-width:1150px;
+  margin:auto;
+  padding:40px 20px
+}
+
+.container h2{
+  margin-bottom:25px;
+  color:#fca5a5
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px
+}
+
+.card{
+  background:rgba(15,23,42,.7);
+  backdrop-filter:blur(14px);
+  border-radius:16px;
+  padding:25px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+  transition:.25s
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 30px 60px rgba(0,0,0,.6)
+}
+
+.card img{width:64px;margin:15px 0}
+
+.price{
+  display:block;
+  font-size:20px;
+  margin:12px 0;
+  color:#fde68a
+}
+
+.buy-btn{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#dc2626,#f87171);
+  color:white
+}
+
+.buy-btn:hover{filter:brightness(1.1)}
+
+.rank-btn{
+  background:linear-gradient(135deg,#7c3aed,#a78bfa)
+}
+
+.glow{
+  border:1px solid rgba(248,113,113,.6);
+  box-shadow:0 0 35px rgba(248,113,113,.35)
+}
+
+.badge{
+  position:absolute;
+  top:-12px;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(135deg,#dc2626,#f87171);
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:bold
+}
+
+footer{
+  text-align:center;
+  padding:35px;
+  opacity:.6;
+  font-size:14px
+}
+
+/* UPI MODAL */
+#upiModal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  z-index:999
+}
+
+#upiBox{
+  background:#020617;
+  border-radius:18px;
+  padding:25px;
+  width:320px;
+  margin:120px auto;
+  text-align:center;
+  box-shadow:0 0 40px rgba(124,58,237,.4)
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<header>
+  <h1>RedBloodMC</h1>
+  <p class="ip">Redbloodmc.aternos.me:15526</p>
+  <button class="ip-btn" onclick="copyIP()">Copy IP</button>
+  <div id="status" class="status">Checking server status...</div>
+
+  <div class="login-box">
+    <input id="username" placeholder="Minecraft Username">
+    <button onclick="login()">Login</button>
+    <p id="login-msg"></p>
+  </div>
+</header>
+
+<section class="container">
+<h2>🔑 Crate Keys</h2>
+<div class="cards">
+  <div class="card">
+    <h3>Epic Key</h3>
+    <img src="https://mc-icons.net/icon/54">
+    <span class="price">₹199</span>
+    <button class="buy-btn" onclick="payUPI('Epic Key',199)">Buy via UPI</button>
+  </div>
+
+  <div class="card">
+    <h3>Legendary Key</h3>
+    <img src="https://mc-icons.net/icon/57">
+    <span class="price">₹399</span>
+    <button class="buy-btn" onclick="payUPI('Legendary Key',399)">Buy via UPI</button>
+  </div>
+</div>
+</section>
+
+<section class="container">
+<h2>👑 Ranks</h2>
+<div class="cards">
+  <div class="card">
+    <h3>VIP</h3>
+    <img src="https://mc-icons.net/icon/264">
+    <span class="price">₹499</span>
+    <button class="buy-btn rank-btn" onclick="payUPI('VIP Rank',499)">Buy via UPI</button>
+  </div>
+
+  <div class="card glow">
+    <div class="badge">MOST POPULAR</div>
+    <h3>MVP</h3>
+    <img src="https://mc-icons.net/icon/276">
+    <span class="price">₹999</span>
+    <button class="buy-btn rank-btn" onclick="payUPI('MVP Rank',999)">Buy via UPI</button>
+  </div>
+
+  <div class="card">
+    <h3>Lifesteal+</h3>
+    <img src="https://mc-icons.net/icon/466">
+    <span class="price">₹1999</span>
+    <button class="buy-btn rank-btn" onclick="payUPI('Lifesteal+',1999)">Buy via UPI</button>
+  </div>
+</div>
+</section>
+
+<footer>
+<p>© 2025 RedBloodMC • Lifesteal & Survival</p>
+</footer>
+
+<!-- UPI MODAL -->
+<div id="upiModal">
+  <div id="upiBox">
+    <h3>Scan & Pay</h3>
+    <img id="upiQR">
+    <p id="upiText"></p>
+    <button class="buy-btn" onclick="closeUPI()">Close</button>
+  </div>
+</div>
+
+<script>
+function copyIP(){
+  navigator.clipboard.writeText("Redbloodmc.aternos.me:15526");
+  alert("IP Copied");
+}
+
+function login(){
+  const u=document.getElementById("username").value.trim();
+  if(u.length<3){alert("Invalid username");return;}
+  localStorage.setItem("mcUser",u);
+  document.getElementById("login-msg").innerText="Logged in as "+u;
+}
+
+fetch("https://api.mcsrvstat.us/2/Redbloodmc.aternos.me:15526")
+.then(r=>r.json()).then(d=>{
+  document.getElementById("status").innerText=
+  d.online?`🟢 Online ${d.players.online}/${d.players.max}`:"🔴 Offline";
+});
+
+function payUPI(item,amount){
+  const user=localStorage.getItem("mcUser");
+  if(!user){alert("Login first");return;}
+
+  const upi="jashandeep.6751@wahdfcbank";
+  const note=`RedBloodMC | ${item} | ${user}`;
+  const url=`upi://pay?pa=${upi}&pn=RedBloodMC&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
+
+  if(/Android|iPhone/i.test(navigator.userAgent)){
+    window.location.href=url;
+  }else{
+    document.getElementById("upiQR").src=
+    "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data="+encodeURIComponent(url);
+    document.getElementById("upiText").innerText=`${item}\nUsername: ${user}`;
+    document.getElementById("upiModal").style.display="block";
+  }
+}
+
+function closeUPI(){
+  document.getElementById("upiModal").style.display="none";
+}
+</script>
+
+</body>
+</html>
